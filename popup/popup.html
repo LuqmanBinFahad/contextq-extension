@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" type="text/css" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ContextQ</h1>
+        <p class="status">Extension is <span class="active">Active</span></p>
+
+        <div class="section">
+            <label for="api-selector">Information Source:</label>
+            <select id="api-selector">
+                <option value="dictionary">Dictionary API</option>
+                <option value="wikipedia">Wikipedia API</option>
+                <!-- Add more options as you integrate more APIs -->
+            </select>
+        </div>
+
+        <div class="section" id="ai-key-section" style="display: none;">
+            <label for="api-key">API Key (for AI):</label>
+            <input type="password" id="api-key" placeholder="Enter your API key">
+            <p class="help">Your key is stored locally on your device.</p>
+        </div>
+
+        <div class="section">
+            <button id="save-btn">Save Settings</button>
+            <span id="save-status"></span>
+        </div>
+
+        <p class="help">Highlight any text on a page and click the 'Q' button to get instant context.</p>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

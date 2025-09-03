@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "ContextQ",
+  "version": "1.0",
+  "description": "Get instant definitions and context for any highlighted text.",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["scripts/content.js"],
+    "css": ["ui/tooltip.css"]
+  }],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://api.dictionaryapi.dev/"],
+  "action": {
+    "default_popup": "popup/popup.html"
+  }
+}

@@ -8,6 +8,22 @@ document.addEventListener('mouseup', function(event) {
     }
 });
 
+// --- ADD THESE MISSING FUNCTIONS ---
+function removePopupButton() {
+    const existingButton = document.getElementById('contextq-button');
+    if (existingButton) {
+        existingButton.remove();
+    }
+}
+
+function removeTooltip() {
+    const existingTooltip = document.getElementById('contextq-tooltip');
+    if (existingTooltip) {
+        existingTooltip.remove();
+    }
+}
+// --- END OF MISSING FUNCTIONS ---
+
 function showPopupButton(x, y, text) {
     // Remove any existing button first
     removePopupButton();
@@ -36,6 +52,9 @@ function showPopupButton(x, y, text) {
 }
 
 function showTooltip(x, y, data) {
+    // Remove any existing tooltip first
+    removeTooltip();
+    
     // Create and display a tooltip with the API response data
     const tooltip = document.createElement('div');
     tooltip.id = 'contextq-tooltip';
